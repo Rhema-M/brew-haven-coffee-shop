@@ -70,5 +70,5 @@ The project showcases a professional landing page, interactive ordering system, 
 
 ## Live Demo
 
-(https://rhema-m.github.io/brew-haven-coffee-shop/)
+https://rhema-m.github.io/brew-haven-coffee-shop/
 
