@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order - Brew Haven</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="container nav-container">
+    <a href="index.html" class="logo"><h2>🍵 Brew Haven</h2></a>
+    <a href="index.html">Home</a>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container order">
+
+    <h2>Place Your Order</h2>
+
+    <div class="order-grid">
+
+      <!-- MENU -->
+      <div class="menu-list">
+
+        <div class="order-card" data-name="Espresso" data-price="25">
+          <img src="" />
+          <h3>Espresso</h3>
+          <p class="price">R25.00</p>
+          <button class="btn add">Add</button>
+        </div>
+
+        <div class="order-card" data-name="Latte" data-price="35">
+          <img src="./Images/Image_2" />
+          <h3>Latte</h3>
+          <p class="price">R35.00</p>
+          <button class="btn add">Add</button>
+        </div>
+
+        <div class="order-card" data-name="Cappuccino" data-price="32">
+          <img src="./Images/Image_3" />
+          <h3>Cappuccino</h3>
+          <p class="price">R32.00</p>
+          <button class="btn add">Add</button>
+        </div>
+
+        <div class="order-card" data-name="Americano" data-price="30">
+          <img src="./Images/Image_4" />
+          <h3>Americano</h3>
+          <p class="price">R30.00</p>
+          <button class="btn add">Add</button>
+        </div>
+
+      </div>
+
+      <!-- CART -->
+      <div class="cart">
+
+        <h3>Your Order</h3>
+        <ul id="cart-items"></ul>
+
+        <p>Total: R <span id="total">0</span></p>
+
+        <button class="btn" id="checkout">Checkout</button>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<script src="order.js"></script>
+</body>
+</html>

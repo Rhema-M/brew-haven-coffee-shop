@@ -1,0 +1,489 @@
+/* ═══════════════════════════════════════════════
+   BREW HAVEN — PROFESSIONAL CSS SYSTEM 
+   ═══════════════════════════════════════════════ */
+
+/* ───────────────────────────────
+   DESIGN TOKENS
+─────────────────────────────── */
+:root {
+
+  /* COLORS */
+  --bg: #0f0c0a;
+  --surface: #17110e;
+  --surface-2: #221812;
+  --border: #2f221a;
+
+  --accent: #c8843a;
+  --accent-light: #e0a15a;
+
+  --text: #f3eadf;
+  --text-muted: #b19a8a;
+
+  /* TYPOGRAPHY */
+  --font: "Inter", system-ui, sans-serif;
+
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.75rem;
+  --fs-2xl: 2.5rem;
+  --fs-3xl: 3.5rem;
+
+  /* SPACING */
+  --sp-2: 0.5rem;
+  --sp-4: 1rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-12: 3rem;
+  --sp-16: 4rem;
+  --sp-24: 6rem;
+
+  /* RADIUS */
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-full: 999px;
+
+  /* SHADOWS */
+  --shadow-md: 0 12px 30px rgba(0,0,0,0.35);
+  --shadow-lg: 0 25px 60px rgba(0,0,0,0.5);
+  --shadow-accent: 0 10px 35px rgba(200,132,58,0.25);
+
+  /* TRANSITIONS */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --fast: 150ms;
+  --base: 300ms;
+}
+
+/* ───────────────────────────────
+   RESET
+─────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  width: 100%;
+  display: block;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul { list-style: none; }
+
+/* ───────────────────────────────
+   CONTAINER
+─────────────────────────────── */
+.container {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+}
+
+/* ───────────────────────────────
+   NAVBAR 
+─────────────────────────────── */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(15,12,10,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-4) 0;
+}
+
+/* logo */
+.logo {
+  font-weight: 800;
+  font-size: var(--fs-lg);
+  flex-shrink: 0;
+}
+
+.nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--sp-6);
+  margin-left: auto;
+}
+
+.nav a {
+  color: var(--text-muted);
+  transition: var(--fast);
+  white-space: nowrap;
+}
+
+.nav a:hover {
+  color: var(--text);
+}
+
+/* mobile nav */
+.hamburger {
+  display: none;
+  font-size: 1.8rem;
+  background: none;
+  color: var(--text);
+  border: none;
+}
+
+@media (max-width: 768px) {
+  .nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 280px;
+    background: var(--surface);
+    flex-direction: column;
+    padding: var(--sp-12);
+    transform: translateX(100%);
+    transition: var(--base);
+    border-left: 1px solid var(--border);
+  }
+
+  .nav.active {
+    transform: translateX(0);
+  }
+
+  .hamburger {
+    display: block;
+  }
+}
+
+/* ───────────────────────────────
+   BUTTON
+─────────────────────────────── */
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  color: #000;
+  font-weight: 600;
+  transition: var(--base);
+  border: none;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-accent);
+}
+
+/* ───────────────────────────────
+   SECTION BACKGROUNDS 
+─────────────────────────────── */
+.section {
+  padding: var(--sp-24) 0;
+  background: var(--bg);
+}
+
+/* alternating pattern */
+.section:nth-of-type(even) {
+  background: var(--surface);
+}
+
+/* accent sections  */
+.section.accent {
+  background: linear-gradient(
+    135deg,
+    rgba(200,132,58,0.08),
+    var(--bg)
+  );
+}
+
+.section-header {
+  grid-column: 1 / -1;
+  text-align: center;
+  margin-bottom: var(--sp-12);
+}
+
+/* ───────────────────────────────
+   HERO
+─────────────────────────────── */
+.hero {
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  background:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url("./Images/Coffee\ shop.jpg")
+    center/cover;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 6vw, var(--fs-3xl));
+  font-weight: 900;
+}
+
+.hero p {
+  margin-top: var(--sp-3);
+  color: var(--text-muted);
+}
+
+/* ───────────────────────────────
+   ABOUT
+─────────────────────────────── */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-12);
+  align-items: center;
+}
+
+.about img {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  width: 100%;
+}
+
+/* image */
+.about img {
+  content: url("./Images/Brewing.jpg");
+}
+
+@media (max-width: 768px) {
+  .about {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ───────────────────────────────
+   MENU GRID (FIXED SPACING)
+─────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-6);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: var(--base);
+  display: flex;
+  flex-direction: column;
+}
+
+/* internal padding so text doesn't touch edges */
+.card h3,
+.card p {
+  padding-left: var(--sp-4);
+  padding-right: var(--sp-4);
+}
+
+.card h3 {
+  margin-top: var(--sp-4);
+  font-size: var(--fs-lg);
+}
+
+.card p {
+  margin-bottom: var(--sp-4);
+  color: var(--text-muted);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+/* images */
+.card img {
+  height: 180px;
+  object-fit: cover;
+}
+
+/* UNSPLASH IMAGES */
+.card:nth-child(1) img {
+  content: url("./Images/Espresso.jpg");
+}
+
+.card:nth-child(2) img {
+  content: url("./Images/Cappuccino.jpg");
+}
+
+.card:nth-child(3) img {
+  content: url("./Images/Latte.jpg");
+}
+
+.card:nth-child(4) img {
+  content: url("./Images/Americano.jpg");
+}
+
+/* ───────────────────────────────
+   CONTACT 
+─────────────────────────────── */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-12);
+  align-items: start;
+}
+
+/* info box */
+.contact > div {
+  background: var(--surface);
+  padding: var(--sp-8);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+}
+
+/* FORM */
+.contact form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  background: var(--surface);
+  padding: var(--sp-8);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+}
+
+.contact-info {
+  grid-column: 1;
+}
+
+.contact-form {
+  grid-column: 2;
+}
+
+.contact-info,
+.contact-form {
+  align-self: stretch;
+}
+
+/* inputs */
+input, textarea {
+  width: 100%;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(200,132,58,0.2);
+}
+
+textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+/* responsive */
+@media (max-width: 768px) {
+  .contact {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ───────────────────────────────
+   ORDER PAGE
+─────────────────────────────── */
+.order-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--sp-8);
+}
+
+.menu-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-4);
+}
+
+.order-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-4);
+  text-align: center;
+}
+
+/* order images */
+.order-card img {
+  height: 140px;
+  object-fit: cover;
+}
+
+.order-card:nth-child(1) img {
+  content: url("./Images/Espresso.jpg");
+}
+
+.order-card:nth-child(2) img {
+  content: url("./Images/Latte.jpg");
+}
+
+.order-card:nth-child(3) img {
+  content: url("./Images/Cappuccino.jpg");
+}
+
+.order-card:nth-child(4) img {
+  content: url("./Images/Americano.jpg");
+}
+
+/* cart */
+.cart {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-6);
+  position: sticky;
+  top: 100px;
+}
+
+#cart-items li {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--sp-2) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* responsive order */
+@media (max-width: 768px) {
+  .order-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-list {
+    grid-template-columns: 1fr;
+  }
+  .contact-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-info,
+  .contact-form {
+    order: unset;
+  }
+}
