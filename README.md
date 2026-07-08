@@ -4,8 +4,6 @@ A modern, responsive coffee shop website built with HTML, CSS, and JavaScript.
 
 The project showcases a professional landing page, interactive ordering system, responsive layouts, and clean UI design.
 
----
-
 ## Features
 
 - Responsive mobile-first design
@@ -19,7 +17,6 @@ The project showcases a professional landing page, interactive ordering system, 
 - Smooth user experience
 - Professional CSS architecture using CSS variables
 
----
 
 ## Techstack
 
@@ -27,7 +24,6 @@ The project showcases a professional landing page, interactive ordering system, 
 - CSS3
 - JavaScript 
 
----
 
 ## Pages
 
@@ -45,7 +41,6 @@ The project showcases a professional landing page, interactive ordering system, 
 - Total calculation
 - Checkout button
 
----
 
 ## What I Practiced
 
@@ -60,7 +55,6 @@ The project showcases a professional landing page, interactive ordering system, 
 - UI Design
 - Form Layouts
 
----
 
 ## Future Improvements
 
@@ -73,12 +67,8 @@ The project showcases a professional landing page, interactive ordering system, 
 - Search and filtering
 - Product categories
 
----
 
 ## Live Demo
 
 Coming Soon
 
----
-
-Created by **Rhema Miller**
