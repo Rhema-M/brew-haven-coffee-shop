@@ -1,4 +1,4 @@
-# 🍵 Brew Haven
+#  Brew Haven
 
 A modern, responsive coffee shop website built with HTML, CSS, and JavaScript.
 
